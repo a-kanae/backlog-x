@@ -28,7 +28,7 @@ import type {
   BacklogResolution,
   BacklogProjectMasters,
 } from "@/types/backlog";
-import { normalizeSpaceUrl } from "./space-url";
+import { normalizeSpaceUrl } from "@/lib/space-url";
 
 // 既存の呼び出し側（ingest）向けに再エクスポートする
 export { normalizeSpaceUrl };

@@ -6,7 +6,7 @@ import type { StoredIssue } from "@/types/entities";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { UserLabel } from "@/components/ui/UserLabel";
 import { formatDate, formatDateTime } from "@/lib/format";
-import { toBacklogSpaceOrigin } from "@/lib/backlog-api/space-url";
+import { toBacklogSpaceOrigin } from "@/lib/space-url";
 
 /**
  * 課題のメタ情報（種別・状態・優先度・担当者・カテゴリー・日付・工数・作成/更新者）。
