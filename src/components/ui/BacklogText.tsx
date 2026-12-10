@@ -25,6 +25,18 @@ import { MentionChip } from "./MentionChip";
 import { EmbeddedImage } from "./EmbeddedImage";
 
 /**
+ * 本文中のリンク（bx-mention: など）の値を戻す。本文に手で書かれた不正なパーセントエンコード
+ * （`%E0` など）があると decodeURIComponent が投げて画面ごと落ちるので、そのときは元の文字列を返す。
+ */
+function safeDecodeURIComponent(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
+/**
  * Backlog 記法（旧）の本文を描画する。
  *
  * Backlog 記法 → Markdown に変換し、react-markdown + remark-gfm で描画する。
@@ -111,7 +123,7 @@ export function BacklogText({
     img({ src, alt }) {
       const url = typeof src === "string" ? src : "";
       if (url.startsWith(`${INTERNAL_ATTACHMENT_SCHEME}:`)) {
-        const name = decodeURIComponent(
+        const name = safeDecodeURIComponent(
           url.slice(INTERNAL_ATTACHMENT_SCHEME.length + 1),
         );
         return (
@@ -141,7 +153,7 @@ export function BacklogText({
       const url = href ?? "";
       // メンション（bx-mention:名前）→ MentionChip
       if (url.startsWith(`${INTERNAL_MENTION_SCHEME}:`)) {
-        const name = decodeURIComponent(
+        const name = safeDecodeURIComponent(
           url.slice(INTERNAL_MENTION_SCHEME.length + 1),
         );
         return <MentionChip name={name} user={userByName.get(name) ?? null} />;

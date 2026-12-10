@@ -55,7 +55,7 @@ await fetch("https://www.google-analytics.com/collect").catch((e) => e.message);
 - 課題・コメント・Wiki・ドキュメント・添付ファイル・投稿者・日時の取り込み（レート制限を遵守。中断しても再開できます）
 - 日本語の全文検索（形態素解析つき）
 - URL で課題を直接指す（`/projects/123/issues/456`）
-- Backlog 記法のレンダリング（メンション・課題リンク・埋め込み画像）。課題・コメント・Wiki の本文に貼られた同じプロジェクトの課題 URL（`/view/KEY-123`、コメントの `#comment-` 付きも）は、Backlog ではなく手元の課題へのリンクとして表示（ドキュメントの本文は対象外）
+- Backlog 記法のレンダリング（メンション・課題リンク・埋め込み画像）。課題・コメント・Wiki の本文に貼られた同じプロジェクトの課題 URL（`/view/KEY-123`、コメントの `#comment-` 付きも）は、Backlog ではなく手元の課題へのリンクとして表示（ドキュメントの本文は対象外）。埋め込み画像は種類（PNG・JPEG・GIF・WebP・BMP・AVIF）が分かるものだけ新しいタブで開けます（SVG など種類が分からないものはタブで開くリンクを付けません）
 - `.json.gz` での書き出しと受け渡し
 - 取り込んだプロジェクト単位での削除（このブラウザに保存したぶんを消します。Backlog 側には一切影響しません）
 
@@ -63,6 +63,7 @@ await fetch("https://www.google-analytics.com/collect").catch((e) => e.message);
 
 - **編集全般**（作成・更新・削除）
 - 複数ユーザーでのログインや中央共有（サーバーを持たないため。共有はファイルの受け渡しで行います）
+- 独自ドメインのスペースへの接続（スペース URL は Backlog のドメイン `*.backlog.jp`・`*.backlog.com`・`*.backlogtool.com` に限ります。API キーをほかのホストへ送らないため）
 
 ---
 
@@ -84,7 +85,7 @@ npm run build
 firebase deploy --only hosting
 ```
 
-**他のホスティングを使う場合は、`firebase.json` の `headers` にある CSP を移してください。** 無くても動きますが、上に書いた「送れない」ことの裏付けが失われます。
+**他のホスティングを使う場合は、`firebase.json` の `headers` にある CSP を移してください。** 無くても動きますが、上に書いた「送れない」ことの裏付けが失われます。なお、API キーを送る先（スペース URL）はアプリの側でも Backlog のホスト（`*.backlog.jp`・`*.backlog.com`・`*.backlogtool.com`）に限っており、ほかのホストを入力すると接続の前にエラーになります。
 
 ---
 
