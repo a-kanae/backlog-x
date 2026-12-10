@@ -28,6 +28,10 @@ import type {
   BacklogResolution,
   BacklogProjectMasters,
 } from "@/types/backlog";
+import { normalizeSpaceUrl } from "./space-url";
+
+// 既存の呼び出し側（ingest）向けに再エクスポートする
+export { normalizeSpaceUrl };
 
 const sleep = (ms: number): Promise<void> =>
   new Promise((r) => setTimeout(r, ms));
@@ -57,7 +61,8 @@ export class BacklogApiClient {
   private readonly hooks: ApiClientHooks;
 
   /**
-   * @param spaceUrl スペースの URL（例 "https://example.backlog.jp" または "example.backlog.jp"）
+   * @param spaceUrl スペースの URL（例 "https://example.backlog.jp" または "example.backlog.jp"）。
+   *                 Backlog のホスト（*.backlog.jp・*.backlog.com・*.backlogtool.com）でなければ投げる
    * @param apiKey   管理者の API キー（メモリ上の値。永続化しない）
    */
   constructor(spaceUrl: string, apiKey: string, hooks: ApiClientHooks = {}) {
@@ -330,13 +335,6 @@ export class BacklogApiClient {
       return null;
     }
   }
-}
-
-/** "example.backlog.jp" / "https://example.backlog.jp/" 等を "https://example.backlog.jp" に正規化 */
-export function normalizeSpaceUrl(input: string): string {
-  let s = input.trim().replace(/\/+$/, "");
-  if (!/^https?:\/\//i.test(s)) s = `https://${s}`;
-  return s;
 }
 
 /** エラーメッセージ用にパスから apiKey クエリを除去（万一付いていても伏せる） */

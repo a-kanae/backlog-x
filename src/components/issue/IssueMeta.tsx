@@ -6,6 +6,7 @@ import type { StoredIssue } from "@/types/entities";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { UserLabel } from "@/components/ui/UserLabel";
 import { formatDate, formatDateTime } from "@/lib/format";
+import { toBacklogSpaceOrigin } from "@/lib/backlog-api/space-url";
 
 /**
  * 課題のメタ情報（種別・状態・優先度・担当者・カテゴリー・日付・工数・作成/更新者）。
@@ -53,8 +54,9 @@ export function IssueMeta({
   spaceUrl?: string;
 }) {
   const [expanded, setExpanded] = useState(false);
-  // 末尾スラッシュを除いた正規化済みスペース URL（未設定なら原本リンクを出さない）
-  const backlogSpaceUrl = (spaceUrl ?? "").replace(/\/+$/, "");
+  // 正規化済みのスペース URL。未設定、または Backlog のホストでなければ原本リンクを出さない
+  // （取り込んだダンプ・アーカイブの spaceUrl は利用者が書き換えられるため）
+  const backlogSpaceUrl = toBacklogSpaceOrigin(spaceUrl ?? "");
 
   // 通常項目（折りたたみ対象）。原本リンクは常に最後・全幅で別途出す。
   const rows: React.ReactNode[] = [
@@ -127,7 +129,7 @@ export function IssueMeta({
     rows.push(
       <Row key="origin" label="原本" fullWidth>
         <a
-          href={`${backlogSpaceUrl}/view/${issue.issueKey}`}
+          href={`${backlogSpaceUrl}/view/${encodeURIComponent(issue.issueKey)}`}
           target="_blank"
           rel="noopener noreferrer"
           // Row の border-b と二重線にならないよう通常時は下線なし・hover でのみ下線

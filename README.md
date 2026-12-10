@@ -84,7 +84,7 @@ npm run build
 firebase deploy --only hosting
 ```
 
-**他のホスティングを使う場合は、`firebase.json` の `headers` にある CSP を移してください。** 無くても動きますが、上に書いた「送れない」ことの裏付けが失われます。
+**他のホスティングを使う場合は、`firebase.json` の `headers` にある CSP を移してください。** 無くても動きますが、上に書いた「送れない」ことの裏付けが失われます。なお、API キーを送る先（スペース URL）はアプリの側でも Backlog のホスト（`*.backlog.jp`・`*.backlog.com`・`*.backlogtool.com`）に限っており、ほかのホストを入力すると接続の前にエラーになります。
 
 ---
 
