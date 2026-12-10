@@ -9,6 +9,10 @@ const isDev = process.env.NODE_ENV === "development";
 
 const nextConfig: NextConfig = {
   ...(isDev ? {} : { output: "export" }),
+  experimental: {
+    // next dev が AGENTS.md にアップグレードの案内の節を足さないようにする
+    agentUpgrade: false,
+  },
 };
 
 export default nextConfig;
