@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import type { SearchHit } from "@/lib/search/types";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { formatDateTime } from "@/lib/format";

@@ -11,7 +11,7 @@
  * 丸ピル（active = sky-600 塗り）。ページ枠は他画面と同じ max-w-[1536px]。
  */
 
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { usePathname } from "next/navigation";
 import { BacklogXLogo } from "@/components/ui/BacklogXLogo";
 

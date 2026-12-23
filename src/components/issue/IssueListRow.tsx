@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import type { StoredIssue } from "@/types/entities";
 import type { IssueSort } from "@/lib/datasource/types";
 import { StatusBadge } from "@/components/ui/StatusBadge";

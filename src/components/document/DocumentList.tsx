@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import type { StoredDocument } from "@/types/entities";
 import { useDataSource } from "@/lib/datasource/context";
 import { UserLabel } from "@/components/ui/UserLabel";
