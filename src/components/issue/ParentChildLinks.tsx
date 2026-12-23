@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useDataSource } from "@/lib/datasource/context";
 import type { StoredIssue } from "@/types/entities";
 import { StatusBadge } from "@/components/ui/StatusBadge";
